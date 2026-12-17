@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -35,7 +35,13 @@
         .sidebar a.active {
             background: linear-gradient(to right, #F1F5F9, #F1F5F9);
         }
-        
+
+        /* Pesan saat tidak ada transaksi yang cocok */
+        td.kosong {
+            text-align: center;
+            color: #6b7280;
+            padding: 28px 12px;
+        }
     </style>
 </head>
 
@@ -43,24 +49,29 @@
 
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark">
-            <a class="navbar-brand fw-bold text-black"  <div class="container-fluid">
-                  <div style="width:55px; height:55px; border-radius:50%; overflow:hidden;">
-        <img src="logopbl.jpg"
-             style="width:100%; height:100%; object-fit:cover; transform:scale(1.1);"
-             alt="">
-      </div><strong> Aplikasi Catatan Keuangan Mahasiswa</strong></a>
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold text-black d-flex align-items-center gap-2" href="#">
+                <div style="width:55px; height:55px; border-radius:50%; overflow:hidden;">
+                    <img src="logopbl.jpg"
+                         style="width:100%; height:100%; object-fit:cover; transform:scale(1.1);"
+                         alt="Logo">
+                </div>
+                <strong>Aplikasi Catatan Keuangan Mahasiswa</strong>
+            </a>
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
-                
             </button>
+
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
                         <a class="nav-link text-white me-2" href="#"><i class="fas fa-bell"></i></a>
                     </li>
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle text-white" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <a class="nav-link dropdown-toggle text-white" href="#" id="navbarDropdown" role="button"
+                           data-bs-toggle="dropdown" aria-expanded="false">
                             <i class="fas fa-user-circle me-1"></i> Admin
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
@@ -89,91 +100,231 @@
                 </li>
                 <li class="nav-item">
                     <a href="transaksi_pbl.html"><i class="fas fa-box me-2"></i> Transaksi</a>
+                </li>
             </ul>
         </div>
 
-    <main class="container">
+        <main class="container">
 
-  <!-- Kartu ringkasan -->
-  <section class="ringkasan" aria-label="Ringkasan keuangan">
-    <article class="kartu">
-      <div class="ikon-lingkaran" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="3,19 12,5 21,19"/>
-        </svg>
-      </div>
-      <div class="kartu-teks">
-        <h2>Total pemasukan</h2>
-        <p class="nominal">Rp.2.500.000</p>
-        <p class="keterangan">Seluruh pemasukan</p>
-      </div>
-    </article>
+            <!-- Kartu ringkasan (angkanya dihitung otomatis dari data transaksi) -->
+            <section class="ringkasan" aria-label="Ringkasan keuangan">
+                <article class="kartu">
+                    <div class="ikon-lingkaran" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="3,19 12,5 21,19"/>
+                        </svg>
+                    </div>
+                    <div class="kartu-teks">
+                        <h2>Total pemasukan</h2>
+                        <p class="nominal" id="total-pemasukan">Rp.0</p>
+                        <p class="keterangan">Seluruh pemasukan</p>
+                    </div>
+                </article>
 
-    <article class="kartu">
-      <div class="ikon-lingkaran" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="3,5 12,19 21,5"/>
-        </svg>
-      </div>
-      <div class="kartu-teks">
-        <h2>Total pengeluaran</h2>
-        <p class="nominal">Rp.1.400.000</p>
-        <p class="keterangan">Seluruh pengeluaran</p>
-      </div>
-    </article>
+                <article class="kartu">
+                    <div class="ikon-lingkaran" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="3,5 12,19 21,5"/>
+                        </svg>
+                    </div>
+                    <div class="kartu-teks">
+                        <h2>Total pengeluaran</h2>
+                        <p class="nominal" id="total-pengeluaran">Rp.0</p>
+                        <p class="keterangan">Seluruh pengeluaran</p>
+                    </div>
+                </article>
 
-    <article class="kartu">
-      <div class="ikon-dompet" aria-hidden="true">
-        <svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M6 20 L40 8 L40 20"/>
-          <rect x="6" y="20" width="52" height="38" rx="2"/>
-          <path d="M58 32 H42 V46 H58"/>
-        </svg>
-      </div>
-      <div class="kartu-teks">
-        <h2>Saldo</h2>
-        <p class="nominal">Rp.1.100.000</p>
-        <p class="keterangan">Total saldo</p>
-      </div>
-    </article>
-  </section>
+                <article class="kartu">
+                    <div class="ikon-dompet" aria-hidden="true">
+                        <svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+                            <path d="M6 20 L40 8 L40 20"/>
+                            <rect x="6" y="20" width="52" height="38" rx="2"/>
+                            <path d="M58 32 H42 V46 H58"/>
+                        </svg>
+                    </div>
+                    <div class="kartu-teks">
+                        <h2>Saldo</h2>
+                        <p class="nominal" id="total-saldo">Rp.0</p>
+                        <p class="keterangan">Total saldo</p>
+                    </div>
+                </article>
+            </section>
 
-  <!-- Filter -->
-  <form class="filter" action="#" method="get">
-    <div class="kolom">
-      <label for="dari">Dari Tanggal</label>
-      <input type="date" id="dari" name="dari">
+            <!-- Filter -->
+            <form class="filter" id="form-filter" action="#" method="get">
+                <div class="kolom">
+                    <label for="dari">Dari Tanggal</label>
+                    <input type="date" id="dari" name="dari">
+                </div>
+
+                <div class="kolom">
+                    <label for="sampai">Sampai Tanggal</label>
+                    <input type="date" id="sampai" name="sampai">
+                </div>
+
+                <div class="kolom">
+                    <label for="jenis">Jenis Transaksi</label>
+                    <select id="jenis" name="jenis">
+                        <option value="semua">Semua</option>
+                        <option value="Pemasukan">Pemasukan</option>
+                        <option value="Pengeluaran">Pengeluaran</option>
+                    </select>
+                </div>
+
+                <div class="kolom kolom-cari">
+                    <label for="cari" class="sr-only">Cari transaksi</label>
+                    <div class="cari">
+                        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+                            <circle cx="14" cy="10" r="6"/>
+                            <line x1="9.8" y1="14.2" x2="3" y2="21"/>
+                        </svg>
+                        <input type="search" id="cari" name="cari" placeholder="Cari transaksi, kategori, atau lainnya...">
+                    </div>
+                </div>
+
+                <button type="submit" class="tombol-tampilkan">Tampilkan</button>
+            </form>
+
+            <!-- Transaksi terbaru -->
+            <section class="transaksi" aria-labelledby="judul-transaksi">
+                <header class="transaksi-kepala">
+                    <h2 id="judul-transaksi">Transaksi Terbaru</h2>
+                    <a href="transaksi_pbl.html">Lihat semua</a>
+                </header>
+
+                <div class="tabel-bungkus">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Tanggal</th>
+                                <th scope="col">Kategori dan Keterangan</th>
+                                <th scope="col">Jenis Transaksi</th>
+                                <th scope="col">Nominal</th>
+                            </tr>
+                        </thead>
+                        <!-- Baris tabel dibuat oleh JavaScript -->
+                        <tbody id="isi-tabel"></tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
     </div>
 
-    <div class="kolom">
-      <label for="sampai">Sampai Tanggal</label>
-      <input type="date" id="sampai" name="sampai">
-    </div>
-
-    <div class="kolom">
-      <label for="jenis">Jenis Transaksi</label>
-      <select id="jenis" name="jenis">
-        <option value="semua">Semua</option>
-        <option value="pemasukan">Pemasukan</option>
-        <option value="pengeluaran">Pengeluaran</option>
-      </select>
-    </div>
-
-    <div class="kolom kolom-cari">
-      <label for="cari" class="sr-only">Cari transaksi</label>
-      <div class="cari">
-        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-          <circle cx="14" cy="10" r="6"/>
-          <line x1="9.8" y1="14.2" x2="3" y2="21"/>
-        </svg>
-        <input type="search" id="cari" name="cari" placeholder="Cara transaksi, kategori, atau lainnya...">
-      </div>
-    </div>
-
-    <button type="submit" class="tombol-tampilkan">Tampilkan</button>
-  </form>
-
-       
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // ===== Data transaksi (sementara disimpan di JavaScript) =====
+        // Tanggal memakai format yyyy-mm-dd agar mudah dibandingkan saat filter.
+        const dataTransaksi = [
+            { tanggal: "2026-10-10", keterangan: "Makan dan Minum siang",       jenis: "Pengeluaran", nominal: 28000 },
+            { tanggal: "2026-10-11", keterangan: "Nongkrong",                   jenis: "Pengeluaran", nominal: 55000 },
+            { tanggal: "2026-10-12", keterangan: "Uang bulanan dari orang tua", jenis: "Pemasukan",   nominal: 2500000 },
+            { tanggal: "2026-10-13", keterangan: "Isi bensin",                  jenis: "Pengeluaran", nominal: 124000 },
+            { tanggal: "2026-10-14", keterangan: "Belanja bahan dapur",         jenis: "Pengeluaran", nominal: 70000 },
+            { tanggal: "2026-10-15", keterangan: "Bayar Listrik",               jenis: "Pengeluaran", nominal: 400000 }
+        ];
+
+        // ===== Elemen halaman =====
+        const isiTabel   = document.getElementById("isi-tabel");
+        const formFilter = document.getElementById("form-filter");
+        const inputDari  = document.getElementById("dari");
+        const inputSampai = document.getElementById("sampai");
+        const inputJenis = document.getElementById("jenis");
+        const inputCari  = document.getElementById("cari");
+
+        // ===== Fungsi bantu =====
+        function formatTanggal(iso) {
+            const [tahun, bulan, hari] = iso.split("-");
+            return hari + "/" + bulan + "/" + tahun;
+        }
+
+        function formatAngka(angka) {
+            return angka.toLocaleString("id-ID");
+        }
+
+        // ===== Kartu ringkasan: dihitung dari seluruh transaksi =====
+        function hitungRingkasan() {
+            let pemasukan = 0;
+            let pengeluaran = 0;
+
+            dataTransaksi.forEach(function (t) {
+                if (t.jenis === "Pemasukan") pemasukan += t.nominal;
+                else pengeluaran += t.nominal;
+            });
+
+            document.getElementById("total-pemasukan").textContent   = "Rp." + formatAngka(pemasukan);
+            document.getElementById("total-pengeluaran").textContent = "Rp." + formatAngka(pengeluaran);
+            document.getElementById("total-saldo").textContent       = "Rp." + formatAngka(pemasukan - pengeluaran);
+        }
+
+        // ===== Menyaring transaksi sesuai isian filter dan pencarian =====
+        function transaksiTersaring() {
+            const dari   = inputDari.value;
+            const sampai = inputSampai.value;
+            const jenis  = inputJenis.value;
+            const kata   = inputCari.value.trim().toLowerCase();
+
+            return dataTransaksi.filter(function (t) {
+                if (dari && t.tanggal < dari) return false;
+                if (sampai && t.tanggal > sampai) return false;
+                if (jenis !== "semua" && t.jenis !== jenis) return false;
+
+                if (kata) {
+                    // Pencarian mencocokkan keterangan, jenis, nominal, dan tanggal
+                    const teks = [
+                        t.keterangan,
+                        t.jenis,
+                        formatAngka(t.nominal),
+                        formatTanggal(t.tanggal)
+                    ].join(" ").toLowerCase();
+                    if (!teks.includes(kata)) return false;
+                }
+                return true;
+            });
+        }
+
+        // ===== Menampilkan hasil ke tabel =====
+        function tampilkanTabel() {
+            isiTabel.innerHTML = "";
+
+            if (inputDari.value && inputSampai.value && inputDari.value > inputSampai.value) {
+                isiTabel.innerHTML = '<tr><td colspan="4" class="kosong">Tanggal awal tidak boleh lebih akhir dari tanggal akhir.</td></tr>';
+                return;
+            }
+
+            const hasil = transaksiTersaring();
+
+            if (hasil.length === 0) {
+                isiTabel.innerHTML = '<tr><td colspan="4" class="kosong">Tidak ada transaksi yang cocok dengan pencarian atau filter.</td></tr>';
+                return;
+            }
+
+            hasil.forEach(function (t) {
+                const baris = document.createElement("tr");
+                baris.innerHTML = `
+                    <td>${formatTanggal(t.tanggal)}</td>
+                    <td></td>
+                    <td>${t.jenis}</td>
+                    <td>${formatAngka(t.nominal)}</td>`;
+                // textContent dipakai agar teks keterangan tidak dibaca sebagai kode HTML
+                baris.children[1].textContent = t.keterangan;
+                isiTabel.appendChild(baris);
+            });
+        }
+
+        // ===== Tombol Tampilkan (atau Enter di kolom pencarian) =====
+        formFilter.addEventListener("submit", function (e) {
+            e.preventDefault();
+            tampilkanTabel();
+        });
+
+        // Pencarian langsung berjalan saat mengetik
+        inputCari.addEventListener("input", tampilkanTabel);
+
+        // ===== Saat halaman pertama kali dibuka =====
+        hitungRingkasan();
+        tampilkanTabel();
+    </script>
 </body>
 </html>

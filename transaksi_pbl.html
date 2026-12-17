@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Dashboard</title>
+    <title>Transaksi</title>
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Font Awesome -->
@@ -35,32 +35,54 @@
         .sidebar a.active {
             background: linear-gradient(to right, #F1F5F9, #F1F5F9);
         }
-        
+
+        /* Baris kosong saat tidak ada kategori */
+        td.kosong {
+            color: #6b7280;
+            height: 80px;
+        }
+
+        /* Tombol simpan di modal disesuaikan dengan warna tema */
+        .btn-tema {
+            background: #ff9900;
+            border-color: #ff9900;
+            color: #000;
+        }
+        .btn-tema:hover {
+            background: #e68a00;
+            border-color: #e68a00;
+            color: #000;
+        }
     </style>
 </head>
 
 <body>
 
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark">
-            <a class="navbar-brand fw-bold text-black"  <div class="container-fluid">
-                  <div style="width:55px; height:55px; border-radius:50%; overflow:hidden;">
-        <img src="logopbl.jpg"
-             style="width:100%; height:100%; object-fit:cover; transform:scale(1.1);"
-             alt="">
-      </div><strong> Aplikasi Catatan Keuangan Mahasiswa</strong></a>
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold text-black d-flex align-items-center gap-2" href="#">
+                <div style="width:55px; height:55px; border-radius:50%; overflow:hidden;">
+                    <img src="logopbl.jpg"
+                         style="width:100%; height:100%; object-fit:cover; transform:scale(1.1);"
+                         alt="Logo">
+                </div>
+                <strong>Aplikasi Catatan Keuangan Mahasiswa</strong>
+            </a>
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
-                
             </button>
+
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
-                        <a class="nav-link text-white me-2" href="#"><i class="fas fa-bell"></i></a>
+                        <a class="nav-link text-dark me-2" href="#"><i class="fas fa-bell"></i></a>
                     </li>
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle text-white" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <a class="nav-link dropdown-toggle text-dark" href="#" id="navbarDropdown" role="button"
+                           data-bs-toggle="dropdown" aria-expanded="false">
                             <i class="fas fa-user-circle me-1"></i> Admin
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
@@ -85,172 +107,388 @@
                     <a href="dashboard_pbl.html"><i class="fas fa-tachometer-alt me-2"></i> Dashboard</a>
                 </li>
                 <li class="nav-item">
-                    <a href="dashboard_pbl.html"><i class="fas fa-box me-2"></i> Kategori</a>
+                    <a href="kategori_pbl.html"><i class="fas fa-box me-2"></i> Kategori</a>
                 </li>
                 <li class="nav-item">
-                    <a class="active" href="#"><i class="fas fa-box me-2"></i>Transaksi</a>
+                    <a class="active" href="#"><i class="fas fa-box me-2"></i> Transaksi</a>
                 </li>
             </ul>
         </div>
 
-  <!-- Ikon (didefinisikan sekali, dipakai berulang) -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="ikon-edit" viewBox="0 0 24 24">
-      <path d="M3 21l1.5-5L16 4.5 19.5 8 8 19.5z"></path>
-      <line x1="14" y1="6.5" x2="17.5" y2="10"></line>
-    </symbol>
-    <symbol id="ikon-hapus" viewBox="0 0 24 24">
-      <line x1="3" y1="6" x2="21" y2="6"></line>
-      <path d="M9 6V3h6v3"></path>
-      <path d="M5 6l1 15h12l1-15"></path>
-      <line x1="10" y1="10" x2="10" y2="18"></line>
-      <line x1="14" y1="10" x2="14" y2="18"></line>
-    </symbol>
-    <symbol id="ikon-kalender" viewBox="0 0 34 34">
-      <rect x="1" y="1" width="32" height="32" rx="2" class="kal-badan"></rect>
-      <rect x="1" y="1" width="32" height="7" rx="2" class="kal-kepala"></rect>
-    </symbol>
-  </svg>
+        <!-- Ikon (didefinisikan sekali, dipakai berulang) -->
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+            <symbol id="ikon-edit" viewBox="0 0 24 24">
+                <path d="M3 21l1.5-5L16 4.5 19.5 8 8 19.5z"></path>
+                <line x1="14" y1="6.5" x2="17.5" y2="10"></line>
+            </symbol>
+            <symbol id="ikon-hapus" viewBox="0 0 24 24">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M9 6V3h6v3"></path>
+                <path d="M5 6l1 15h12l1-15"></path>
+                <line x1="10" y1="10" x2="10" y2="18"></line>
+                <line x1="14" y1="10" x2="14" y2="18"></line>
+            </symbol>
+            <symbol id="ikon-kalender" viewBox="0 0 34 34">
+                <rect x="1" y="1" width="32" height="32" rx="2" class="kal-badan"></rect>
+                <rect x="1" y="1" width="32" height="7" rx="2" class="kal-kepala"></rect>
+            </symbol>
+        </svg>
 
-  <main class="halaman">
-    <h1>Transaksi</h1>
+        <main class="halaman">
+            <h1>Transaksi</h1>
 
-    <!-- Filter Transaksi -->
-    <section class="filter">
-      <h2 class="judul-filter">Filter Transaksi</h2>
+            <!-- Filter Transaksi -->
+            <section class="filter">
+                <h2 class="judul-filter">Filter Transaksi</h2>
 
-      <form class="filter-grid" action="#" method="get">
+                <form class="filter-grid" id="form-filter" action="#" method="get">
 
-        <div class="field">
-          <label for="kata-kunci">Kata Kunci</label>
-          <div class="input-ikon">
-            <svg class="ikon ikon-cari" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="14" cy="10" r="6.5"></circle>
-              <line x1="9.5" y1="14.5" x2="2.5" y2="21.5"></line>
-            </svg>
-            <input type="text" id="kata-kunci" name="kata_kunci" placeholder="Cari Keterangan...">
-          </div>
+                    <div class="field">
+                        <label for="kata-kunci">Kata Kunci</label>
+                        <div class="input-ikon">
+                            <svg class="ikon ikon-cari" viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="14" cy="10" r="6.5"></circle>
+                                <line x1="9.5" y1="14.5" x2="2.5" y2="21.5"></line>
+                            </svg>
+                            <input type="text" id="kata-kunci" name="kata_kunci" placeholder="Cari Keterangan...">
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="jenis">Jenis Transaksi</label>
+                        <select id="jenis" name="jenis">
+                            <option value="">Semua</option>
+                            <option value="Pemasukan">Pemasukan</option>
+                            <option value="Pengeluaran">Pengeluaran</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="kategori">Kategori</label>
+                        <!-- Pilihan kategori diisi oleh JavaScript dari daftarKategori -->
+                        <select id="kategori" name="kategori">
+                            <option value="">Semua</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="tgl-mulai">Tanggal Mulai</label>
+                        <div class="input-ikon">
+                            <svg class="ikon ikon-kal" aria-hidden="true"><use href="#ikon-kalender"></use></svg>
+                            <input type="date" id="tgl-mulai" name="tgl_mulai">
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="tgl-selesai">Tanggal Selesai</label>
+                        <div class="input-ikon">
+                            <svg class="ikon ikon-kal" aria-hidden="true"><use href="#ikon-kalender"></use></svg>
+                            <input type="date" id="tgl-selesai" name="tgl_selesai">
+                        </div>
+                    </div>
+
+                    <div class="field field-tombol">
+                        <button type="submit" class="tombol-cari">Cari/Filter</button>
+                    </div>
+
+                </form>
+            </section>
+
+            <!-- Daftar Transaksi -->
+            <section class="daftar">
+                <h2>Daftar Transaksi</h2>
+
+                <div class="tabel-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Jenis</th>
+                                <th>Kategori</th>
+                                <th>Nominal</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <!-- Baris tabel dibuat oleh JavaScript -->
+                        <tbody id="isi-tabel"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal Edit Transaksi -->
+    <div class="modal fade" id="modalTransaksi" tabindex="-1" aria-labelledby="judulModal" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="judulModal">Edit transaksi</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="edit-tanggal" class="form-label">Tanggal</label>
+                        <input type="date" class="form-control" id="edit-tanggal">
+                        <div class="invalid-feedback">Tanggal wajib diisi.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit-jenis" class="form-label">Jenis transaksi</label>
+                        <select class="form-select" id="edit-jenis">
+                            <option>Pemasukan</option>
+                            <option>Pengeluaran</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit-kategori" class="form-label">Kategori</label>
+                        <select class="form-select" id="edit-kategori"></select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit-nominal" class="form-label">Nominal (Rp)</label>
+                        <input type="number" class="form-control" id="edit-nominal" min="1" step="1">
+                        <div class="invalid-feedback">Nominal harus lebih dari 0.</div>
+                    </div>
+                    <div>
+                        <label for="edit-keterangan" class="form-label">Keterangan (opsional)</label>
+                        <input type="text" class="form-control" id="edit-keterangan" placeholder="Contoh: makan siang di kantin">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-tema" id="tombol-simpan">Simpan</button>
+                </div>
+            </div>
         </div>
+    </div>
 
-        <div class="field">
-          <label for="jenis">Jenis Transaksi</label>
-          <select id="jenis" name="jenis">
-            <option value="">Semua</option>
-            <option value="pemasukan">Pemasukan</option>
-            <option value="pengeluaran">Pengeluaran</option>
-          </select>
+    <!-- Modal Konfirmasi Hapus -->
+    <div class="modal fade" id="modalHapus" tabindex="-1" aria-labelledby="judulHapus" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="judulHapus">Hapus transaksi</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <div class="modal-body" id="isi-hapus"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-danger" id="tombol-konfirmasi-hapus">Hapus</button>
+                </div>
+            </div>
         </div>
-
-        <div class="field">
-          <label for="kategori">Kategori</label>
-          <select id="kategori" name="kategori">
-            <option value="">Semua</option>
-            <option value="makan">Makan dan minum</option>
-            <option value="hiburan">Hiburan</option>
-            <option value="uang-saku">Uang saku</option>
-            <option value="transportasi">Transportasi</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="tgl-mulai">Tanggal Mulai</label>
-          <div class="input-ikon">
-            <svg class="ikon ikon-kal" aria-hidden="true"><use href="#ikon-kalender"></use></svg>
-            <input type="date" id="tgl-mulai" name="tgl_mulai">
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="tgl-selesai">Tanggal Selesai</label>
-          <div class="input-ikon">
-            <svg class="ikon ikon-kal" aria-hidden="true"><use href="#ikon-kalender"></use></svg>
-            <input type="date" id="tgl-selesai" name="tgl_selesai">
-          </div>
-        </div>
-
-        <div class="field field-tombol">
-          <button type="submit" class="tombol-cari">Cari/Filter</button>
-        </div>
-
-      </form>
-    </section>
-
-    <!-- Daftar Transaksi -->
-    <section class="daftar">
-      <h2>Daftar Transaksi</h2>
-
-      <div class="tabel-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Tanggal</th>
-              <th>Jenis</th>
-              <th>Kategori</th>
-              <th>Nominal</th>
-              <th>Aksi</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>10/10/2026</td>
-              <td>Pengeluaran</td>
-              <td>Makan dan minum</td>
-              <td>28.000</td>
-              <td><div class="aksi">
-                <button type="button" class="btn-aksi btn-edit" aria-label="Edit"><svg><use href="#ikon-edit"></use></svg></button>
-                <button type="button" class="btn-aksi btn-hapus" aria-label="Hapus"><svg><use href="#ikon-hapus"></use></svg></button>
-              </div></td>
-            </tr>
-            <tr>
-              <td>11/10/2026</td>
-              <td>Pengeluaran</td>
-              <td>Hiburan</td>
-              <td>55.000</td>
-              <td><div class="aksi">
-                <button type="button" class="btn-aksi btn-edit" aria-label="Edit"><svg><use href="#ikon-edit"></use></svg></button>
-                <button type="button" class="btn-aksi btn-hapus" aria-label="Hapus"><svg><use href="#ikon-hapus"></use></svg></button>
-              </div></td>
-            </tr>
-            <tr>
-              <td>12/10/2026</td>
-              <td>Pemasukan</td>
-              <td>Uang saku</td>
-              <td>2.500.000</td>
-              <td><div class="aksi">
-                <button type="button" class="btn-aksi btn-edit" aria-label="Edit"><svg><use href="#ikon-edit"></use></svg></button>
-                <button type="button" class="btn-aksi btn-hapus" aria-label="Hapus"><svg><use href="#ikon-hapus"></use></svg></button>
-              </div></td>
-            </tr>
-            <tr>
-              <td>13/10/2026</td>
-              <td>Pengeluaran</td>
-              <td>Transportasi</td>
-              <td>124.000</td>
-              <td><div class="aksi">
-                <button type="button" class="btn-aksi btn-edit" aria-label="Edit"><svg><use href="#ikon-edit"></use></svg></button>
-                <button type="button" class="btn-aksi btn-hapus" aria-label="Hapus"><svg><use href="#ikon-hapus"></use></svg></button>
-              </div></td>
-            </tr>
-            <tr>
-              <td>14/10/2026</td>
-              <td>Pengeluaran</td>
-              <td>Makanan</td>
-              <td>70.000</td>
-              <td><div class="aksi">
-                <button type="button" class="btn-aksi btn-edit" aria-label="Edit"><svg><use href="#ikon-edit"></use></svg></button>
-                <button type="button" class="btn-aksi btn-hapus" aria-label="Hapus"><svg><use href="#ikon-hapus"></use></svg></button>
-              </div></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-  </main>
-
-</body>
-</html>
+    </div>
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // ===== Data (sementara disimpan di JavaScript) =====
+        // Tanggal disimpan dalam format yyyy-mm-dd agar mudah dibandingkan saat filter.
+        const daftarKategori = ["Makan dan minum", "Hiburan", "Uang saku", "Transportasi"];
+
+        let dataTransaksi = [
+            { id: 1, tanggal: "2026-10-10", jenis: "Pengeluaran", kategori: "Makan dan minum", nominal: 28000,   keterangan: "" },
+            { id: 2, tanggal: "2026-10-11", jenis: "Pengeluaran", kategori: "Hiburan",         nominal: 55000,   keterangan: "" },
+            { id: 3, tanggal: "2026-10-12", jenis: "Pemasukan",   kategori: "Uang saku",       nominal: 2500000, keterangan: "" },
+            { id: 4, tanggal: "2026-10-13", jenis: "Pengeluaran", kategori: "Transportasi",    nominal: 124000,  keterangan: "" },
+            { id: 5, tanggal: "2026-10-14", jenis: "Pengeluaran", kategori: "Makan dan minum", nominal: 70000,   keterangan: "" }
+        ];
+
+        // ===== Elemen halaman =====
+        const isiTabel     = document.getElementById("isi-tabel");
+        const formFilter   = document.getElementById("form-filter");
+        const filterKata   = document.getElementById("kata-kunci");
+        const filterJenis  = document.getElementById("jenis");
+        const filterKat    = document.getElementById("kategori");
+        const filterMulai  = document.getElementById("tgl-mulai");
+        const filterSelesai = document.getElementById("tgl-selesai");
+
+        const modalForm    = new bootstrap.Modal(document.getElementById("modalTransaksi"));
+        const modalHapus   = new bootstrap.Modal(document.getElementById("modalHapus"));
+        const editTanggal  = document.getElementById("edit-tanggal");
+        const editJenis    = document.getElementById("edit-jenis");
+        const editKategori = document.getElementById("edit-kategori");
+        const editNominal  = document.getElementById("edit-nominal");
+        const editKet      = document.getElementById("edit-keterangan");
+
+        let idDipilih = null;                 // id transaksi yang sedang diedit / dihapus
+        let filterAktif = ambilNilaiFilter(); // filter yang sedang dipakai tabel
+
+        // ===== Fungsi bantu =====
+        function formatTanggal(iso) {
+            const [tahun, bulan, hari] = iso.split("-");
+            return hari + "/" + bulan + "/" + tahun;
+        }
+
+        function formatNominal(angka) {
+            return angka.toLocaleString("id-ID");
+        }
+
+        function isiPilihanKategori() {
+            daftarKategori.forEach(function (nama) {
+                filterKat.add(new Option(nama, nama));
+                editKategori.add(new Option(nama, nama));
+            });
+        }
+
+        function ambilNilaiFilter() {
+            return {
+                kata:     filterKata.value.trim().toLowerCase(),
+                jenis:    filterJenis.value,
+                kategori: filterKat.value,
+                mulai:    filterMulai.value,
+                selesai:  filterSelesai.value
+            };
+        }
+
+        // ===== Menyaring data sesuai filter =====
+        function transaksiTersaring() {
+            const f = filterAktif;
+
+            return dataTransaksi
+                .filter(function (t) {
+                    if (f.kata) {
+                        const teks = (t.keterangan + " " + t.kategori).toLowerCase();
+                        if (!teks.includes(f.kata)) return false;
+                    }
+                    if (f.jenis && t.jenis !== f.jenis) return false;
+                    if (f.kategori && t.kategori !== f.kategori) return false;
+                    if (f.mulai && t.tanggal < f.mulai) return false;
+                    if (f.selesai && t.tanggal > f.selesai) return false;
+                    return true;
+                })
+                .sort(function (a, b) {
+                    return a.tanggal.localeCompare(b.tanggal);
+                });
+        }
+
+        // ===== Menampilkan data ke tabel =====
+        function tampilkanTabel() {
+            isiTabel.innerHTML = "";
+
+            const f = filterAktif;
+            if (f.mulai && f.selesai && f.mulai > f.selesai) {
+                isiTabel.innerHTML = '<tr><td colspan="5" class="kosong">Tanggal mulai tidak boleh lebih akhir dari tanggal selesai.</td></tr>';
+                return;
+            }
+
+            const hasil = transaksiTersaring();
+
+            if (hasil.length === 0) {
+                const pesan = dataTransaksi.length === 0
+                    ? "Belum ada transaksi."
+                    : "Tidak ada transaksi yang cocok dengan filter.";
+                isiTabel.innerHTML = '<tr><td colspan="5" class="kosong">' + pesan + "</td></tr>";
+                return;
+            }
+
+            hasil.forEach(function (t) {
+                const baris = document.createElement("tr");
+                baris.innerHTML = `
+                    <td>${formatTanggal(t.tanggal)}</td>
+                    <td>${t.jenis}</td>
+                    <td>${t.kategori}</td>
+                    <td>${formatNominal(t.nominal)}</td>
+                    <td><div class="aksi">
+                        <button type="button" class="btn-aksi btn-edit" data-id="${t.id}" aria-label="Edit">
+                            <svg><use href="#ikon-edit"></use></svg>
+                        </button>
+                        <button type="button" class="btn-aksi btn-hapus" data-id="${t.id}" aria-label="Hapus">
+                            <svg><use href="#ikon-hapus"></use></svg>
+                        </button>
+                    </div></td>`;
+                isiTabel.appendChild(baris);
+            });
+        }
+
+        function cariTransaksi(id) {
+            return dataTransaksi.find(function (t) { return t.id === id; });
+        }
+
+        // ===== Filter: tombol Cari/Filter (atau Enter di kolom kata kunci) =====
+        formFilter.addEventListener("submit", function (e) {
+            e.preventDefault();
+            filterAktif = ambilNilaiFilter();
+            tampilkanTabel();
+        });
+
+        // ===== Tombol edit / hapus di setiap baris =====
+        isiTabel.addEventListener("click", function (e) {
+            const tombolEdit  = e.target.closest(".btn-edit");
+            const tombolHapus = e.target.closest(".btn-hapus");
+
+            if (tombolEdit) {
+                idDipilih = Number(tombolEdit.dataset.id);
+                const t = cariTransaksi(idDipilih);
+                editTanggal.value  = t.tanggal;
+                editJenis.value    = t.jenis;
+                editKategori.value = t.kategori;
+                editNominal.value  = t.nominal;
+                editKet.value      = t.keterangan;
+                editTanggal.classList.remove("is-invalid");
+                editNominal.classList.remove("is-invalid");
+                modalForm.show();
+            }
+
+            if (tombolHapus) {
+                idDipilih = Number(tombolHapus.dataset.id);
+                const t = cariTransaksi(idDipilih);
+                document.getElementById("isi-hapus").textContent =
+                    "Transaksi " + t.jenis.toLowerCase() + " " + t.kategori +
+                    " sebesar Rp " + formatNominal(t.nominal) +
+                    " (" + formatTanggal(t.tanggal) + ") akan dihapus. Lanjutkan?";
+                modalHapus.show();
+            }
+        });
+
+        // ===== Simpan hasil edit =====
+        function simpanEdit() {
+            const nominal = Number(editNominal.value);
+            let valid = true;
+
+            if (editTanggal.value === "") {
+                editTanggal.classList.add("is-invalid");
+                valid = false;
+            } else {
+                editTanggal.classList.remove("is-invalid");
+            }
+
+            if (!(nominal > 0)) {
+                editNominal.classList.add("is-invalid");
+                valid = false;
+            } else {
+                editNominal.classList.remove("is-invalid");
+            }
+
+            if (!valid) return;
+
+            const t = cariTransaksi(idDipilih);
+            t.tanggal    = editTanggal.value;
+            t.jenis      = editJenis.value;
+            t.kategori   = editKategori.value;
+            t.nominal    = nominal;
+            t.keterangan = editKet.value.trim();
+
+            tampilkanTabel();
+            modalForm.hide();
+        }
+
+        document.getElementById("tombol-simpan").addEventListener("click", simpanEdit);
+
+        // Tekan Enter di kolom isian = Simpan
+        document.getElementById("modalTransaksi").addEventListener("keydown", function (e) {
+            if (e.key === "Enter" && e.target.tagName === "INPUT") simpanEdit();
+        });
+
+        // ===== Konfirmasi hapus =====
+        document.getElementById("tombol-konfirmasi-hapus").addEventListener("click", function () {
+            dataTransaksi = dataTransaksi.filter(function (t) { return t.id !== idDipilih; });
+            tampilkanTabel();
+            modalHapus.hide();
+        });
+
+        // ===== Saat halaman pertama kali dibuka =====
+        isiPilihanKategori();
+        tampilkanTabel();
+    </script>
 </body>
 </html>
